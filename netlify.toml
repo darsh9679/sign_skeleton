@@ -19,6 +19,16 @@
     Cache-Control = "no-cache"
 
 [[redirects]]
+  from = "/api/spoken-text-to-signed-pose"
+  to = "https://us-central1-sign-mt.cloudfunctions.net/spoken_text_to_signed_pose"
+  status = 200
+
+[[redirects]]
+  from = "/api/spoken-text-to-signed-video"
+  to = "https://us-central1-sign-mt.cloudfunctions.net/spoken_text_to_signed_video"
+  status = 200
+
+[[redirects]]
   from = "/api/*"
   to = "https://sign.mt/api/:splat"
   status = 200

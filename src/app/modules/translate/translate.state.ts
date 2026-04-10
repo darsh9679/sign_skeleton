@@ -241,6 +241,7 @@ export class TranslateState implements NgxsOnInit {
     }
 
     return this.service.normalizeSpokenLanguageText(spokenLanguage, trimmedText).pipe(
+      catchError(() => EMPTY),
       filter(text => text !== trimmedText),
       tap(text => patchState({normalizedSpokenLanguageText: text}))
     );
@@ -323,7 +324,10 @@ export class TranslateState implements NgxsOnInit {
             actualSpokenLanguage,
             signedLanguage
           )
-          .pipe(tap(({text}) => dispatch(new SetSignWritingText(text.split(' ')))));
+          .pipe(
+            tap(({text}) => dispatch(new SetSignWritingText(text.split(' ')))),
+            catchError(() => EMPTY)
+          );
       }
     }
 
