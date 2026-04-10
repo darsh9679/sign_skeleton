@@ -1,6 +1,7 @@
 const {simpleSitemapAndIndex} = require('sitemap');
 const path = require('path');
 const fs = require('fs');
+const {getSiteUrl} = require('./site-url');
 
 // Get list of supported languages
 const baseDir = __dirname + `${path.sep}..${path.sep}`;
@@ -41,10 +42,11 @@ for (const url of additionalUrls) {
 
 async function main() {
   const buildDir = `${baseDir}dist/sign-translate/browser/`;
+  const siteUrl = getSiteUrl();
 
   // writes sitemaps and index out to the destination you provide.
   await simpleSitemapAndIndex({
-    hostname: 'https://sign.mt',
+    hostname: siteUrl,
     destinationDir: buildDir,
     sourceData,
     gzip: false,
@@ -52,14 +54,14 @@ async function main() {
 
   // Now we add the docs sitemap to the sitemap index
   const sitemapIndex = `${buildDir}sitemap-index.xml`;
-  // Read the sitemap index, parse the xml, under sitemapindex add a new sitemap to https://sign.mt/docs/sitemap.xml
+  // Read the sitemap index, parse the xml, under sitemapindex add a new sitemap to the docs site map
   const sitemapIndexContent = String(fs.readFileSync(sitemapIndex, 'utf8'));
   const tagIndex = sitemapIndexContent.indexOf('</sitemapindex>');
   const preText = sitemapIndexContent.slice(0, tagIndex);
   const postText = sitemapIndexContent.slice(tagIndex);
 
   // Combine and write new sitemap index
-  const newSitemap = `${preText}<sitemap><loc>https://sign.mt/docs/sitemap.xml</loc></sitemap>${postText}`;
+  const newSitemap = `${preText}<sitemap><loc>${siteUrl}/docs/sitemap.xml</loc></sitemap>${postText}`;
   fs.writeFileSync(sitemapIndex, newSitemap, 'utf8');
 }
 

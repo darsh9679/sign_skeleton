@@ -145,6 +145,24 @@ npx cap sync ios && \
 npx cap run ios
 ```
 
+### Deploying to Netlify
+
+This repository now includes a root `netlify.toml` file.
+Netlify can deploy the site directly from GitHub using the checked-in settings:
+
+```bash
+npm run build:netlify
+```
+
+The Netlify publish directory is:
+
+```bash
+dist/sign-translate/browser
+```
+
+If you want generated files such as `robots.txt`, `opensearch.xml`, and the sitemap to use a custom production domain,
+set the `SITE_URL` environment variable in Netlify.
+
 [node.js]: https://nodejs.org/
 [npm]: https://www.npmjs.com/get-npm
 
